@@ -74,6 +74,34 @@ def cmd_run_benchmark(args, benchmark_dir: Path, config_dir: Path,
         if f.is_file() and f.name != ".gitkeep":
             shutil.copy2(f, history_dir / f.name)
     
+    # Update history index.json
+    history_index_path = benchmark_dir / "results" / "history" / "index.json"
+    try:
+        if history_index_path.exists():
+            with open(history_index_path) as f:
+                history_index = json.load(f)
+        else:
+            history_index = {"entries": []}
+        
+        # Add new entry (avoid duplicates)
+        new_entry = {
+            "id": results["run_id"],
+            "label": f"{results['profile'].capitalize()} benchmark run",
+            "radon_version": results["host"].get("radon_version", "-"),
+            "python_version": results["host"].get("python_version", "-").split(".")[0] + "." + results["host"].get("python_version", "-").split(".")[1] if results["host"].get("python_version") else "-",
+            "go_version": results["host"].get("go_version", "-"),
+            "scenarios": len(set(c["scenario_id"] for c in results["cases"]))
+        }
+        
+        # Remove existing entry with same id if present
+        history_index["entries"] = [e for e in history_index["entries"] if e["id"] != new_entry["id"]]
+        history_index["entries"].append(new_entry)
+        
+        with open(history_index_path, "w") as f:
+            json.dump(history_index, f, indent=2)
+    except Exception as e:
+        print(f"Warning: Could not update history index: {e}")
+    
     # Save as baseline if requested
     if args.baseline:
         baselines_dir = benchmark_dir / "baselines"

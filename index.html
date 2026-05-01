@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radon Benchmarks</title>
+    <meta name="description" content="Performance benchmarks for Radon programming language">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            --text-primary: #e8e8ed;
+            --text-secondary: #9898a6;
+            --text-muted: #5a5a6e;
+            --accent-primary: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --accent-success: #22c55e;
+            --accent-radon: #f472b6;
+            --accent-python: #34d399;
+            --accent-go: #60a5fa;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.1);
+        }
+        
+        [data-theme="light"] {
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --bg-card: linear-gradient(135deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.01) 100%);
+            --text-primary: #18181b;
+            --text-secondary: #52525b;
+            --text-muted: #a1a1aa;
+            --accent-glow: rgba(99, 102, 241, 0.08);
+            --border-color: rgba(0, 0, 0, 0.06);
+            --border-hover: rgba(0, 0, 0, 0.12);
+            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.05);
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+        
+        /* Header */
+        .header {
+            margin-bottom: 3rem;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--accent-radon) 0%, var(--accent-primary) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .icon-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+        
+        .icon-btn:hover {
+            background: var(--bg-secondary);
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+        
+        .icon-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header h1 .highlight {
+            background: linear-gradient(135deg, var(--accent-radon) 0%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        /* Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.25s ease;
+        }
+        
+        .card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        /* Latest Section */
+        .latest-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-success);
+            margin-bottom: 1rem;
+        }
+        
+        .latest-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent-success);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        
+        .latest-link {
+            display: block;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+        
+        .latest-link:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1), 0 0 0 1px var(--accent-primary);
+        }
+        
+        .latest-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .latest-title h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .latest-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        .latest-meta {
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+        
+        .meta-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .meta-dot.radon { background: var(--accent-radon); }
+        .meta-dot.python { background: var(--accent-python); }
+        .meta-dot.go { background: var(--accent-go); }
+        
+        .meta-label { color: var(--text-muted); }
+        .meta-value { color: var(--text-secondary); }
+        
+        /* Section */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .section-count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+        }
+        
+        /* History List */
+        .history-list {
+            list-style: none;
+        }
+        
+        .history-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.15s ease;
+        }
+        
+        .history-link:hover {
+            color: var(--accent-primary);
+        }
+        
+        .history-link:hover .arrow {
+            transform: translateX(4px);
+            color: var(--accent-primary);
+        }
+        
+        .history-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .history-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .history-detail {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .arrow {
+            color: var(--text-muted);
+            transition: all 0.15s ease;
+            font-size: 1.1rem;
+        }
+        
+        /* Empty state */
+        .empty {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        
+        .empty code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            background: var(--bg-secondary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            color: var(--text-secondary);
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        
+        .footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+        
+        .footer a:hover { color: var(--accent-primary); }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container { padding: 2rem 1rem; }
+            .header h1 { font-size: 1.75rem; }
+            .latest-meta { gap: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <a href="https://github.com/radon-project/radon" class="logo" target="_blank">
+                    <span class="logo-icon">⚡</span>
+                    radon-project
+                </a>
+                <div class="header-actions">
+                    <a href="https://github.com/radon-project/benchmark" class="icon-btn" target="_blank" title="View on GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" title="Toggle theme">🌙</button>
+                </div>
+            </div>
+            <h1><span class="highlight">Benchmark</span> Results</h1>
+            <p>Performance tracking across Radon versions</p>
+        </header>
+        
+        <!-- Latest Benchmark -->
+        <section class="card" id="latest-section">
+            <div class="latest-badge">Latest Run</div>
+            <a href="results/latest/report.html" class="latest-link" id="latest-link">
+                <div class="latest-title">
+                    <h3>View Full Report →</h3>
+                    <span class="latest-date" id="latest-date">-</span>
+                </div>
+                <div class="latest-meta" id="latest-meta">
+                    <div class="meta-item">
+                        <span class="meta-dot radon"></span>
+                        <span class="meta-label">Radon</span>
+                        <span class="meta-value" id="meta-radon">-</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-dot python"></span>
+                        <span class="meta-label">Python</span>
+                        <span class="meta-value" id="meta-python">-</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-dot go"></span>
+                        <span class="meta-label">Go</span>
+                        <span class="meta-value" id="meta-go">-</span>
+                    </div>
+                </div>
+            </a>
+        </section>
+        
+        <!-- Benchmark History -->
+        <section class="card">
+            <div class="section-header">
+                <h3 class="section-title">History</h3>
+                <span class="section-count" id="history-count">0 runs</span>
+            </div>
+            <ul class="history-list" id="history-list"></ul>
+            <p class="empty" id="history-empty">
+                No benchmark history yet.<br>
+                Run <code>make standard</code> to generate benchmarks.
+            </p>
+        </section>
+        
+        <footer class="footer">
+            <a href="https://github.com/radon-project">Radon Project</a> · GPL-3.0
+        </footer>
+    </div>
+    
+    <script>
+        // Theme
+        function toggleTheme() {
+            const html = document.documentElement;
+            const theme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            document.getElementById('theme-btn').textContent = theme === 'dark' ? '🌙' : '☀️';
+        }
+        
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('theme-btn').textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+        
+        // Format date
+        function formatRunId(runId) {
+            if (!runId || runId.length < 15) return runId;
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const month = months[parseInt(runId.slice(4, 6)) - 1];
+            const day = parseInt(runId.slice(6, 8));
+            const hour = runId.slice(9, 11);
+            const min = runId.slice(11, 13);
+            return `${month} ${day}, ${hour}:${min}`;
+        }
+        
+        // Load latest
+        async function loadLatest() {
+            try {
+                const res = await fetch('results/latest/results.json');
+                if (!res.ok) throw new Error('Not found');
+                const data = await res.json();
+                
+                document.getElementById('latest-date').textContent = formatRunId(data.run_id);
+                document.getElementById('meta-radon').textContent = data.host.radon_version || '-';
+                document.getElementById('meta-python').textContent = data.host.python_version?.split('.').slice(0, 2).join('.') || '-';
+                document.getElementById('meta-go').textContent = data.host.go_version || '-';
+            } catch (e) {
+                document.getElementById('latest-section').innerHTML = `
+                    <div class="empty">No benchmark results yet. Run <code>make standard</code> to start.</div>
+                `;
+            }
+        }
+        
+        // Load history
+        async function loadHistory() {
+            const list = document.getElementById('history-list');
+            const empty = document.getElementById('history-empty');
+            const count = document.getElementById('history-count');
+            
+            try {
+                const res = await fetch('results/history/index.json');
+                if (!res.ok) throw new Error('Not found');
+                const data = await res.json();
+                
+                if (!data.entries || data.entries.length === 0) throw new Error('No entries');
+                
+                const entries = data.entries.sort((a, b) => b.id.localeCompare(a.id));
+                
+                count.textContent = `${entries.length} run${entries.length !== 1 ? 's' : ''}`;
+                list.style.display = 'block';
+                empty.style.display = 'none';
+                
+                list.innerHTML = entries.map(entry => `
+                    <li class="history-item">
+                        <a href="results/history/${entry.id}/report.html" class="history-link">
+                            <div class="history-info">
+                                <span class="history-date">${formatRunId(entry.id)}</span>
+                                <span class="history-detail">${entry.label} · Radon ${entry.radon_version}</span>
+                            </div>
+                            <span class="arrow">→</span>
+                        </a>
+                    </li>
+                `).join('');
+            } catch (e) {
+                list.style.display = 'none';
+                empty.style.display = 'block';
+                count.textContent = '0 runs';
+            }
+        }
+        
+        loadLatest();
+        loadHistory();
+    </script>
+</body>
+</html>

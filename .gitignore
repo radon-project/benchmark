@@ -13,6 +13,7 @@ ENV/
 # To save a history entry: git add -f results/history/<timestamp>/
 results/history/*/
 !results/history/.gitkeep
+!results/history/index.json
 
 # Baselines (keep for version comparison)
 # baselines/*.json  # Uncomment to ignore baselines
