@@ -18,6 +18,7 @@ A comprehensive, scalable benchmark framework for comparing **Radon** language p
   - [Scenarios](#scenarios)
   - [Thresholds](#thresholds)
 - [Output Formats](#output-formats)
+  - [GitHub Pages](#github-pages)
 - [Adding New Scenarios](#adding-new-scenarios)
 - [Architecture](#architecture)
 - [Examples](#examples)
@@ -354,6 +355,57 @@ Results are saved to `results/latest/`:
 - 📋 Per-scenario results table
 - 📈 Version comparison section (when using `--compare`)
 
+### GitHub Pages
+
+The benchmark suite includes a landing page (`index.html`) for browsing results on GitHub Pages.
+
+**Features:**
+- Modern UI with Space Grotesk font
+- Latest benchmark run summary with runtime versions
+- History list auto-populated from `results/history/index.json`
+- Dark/Light theme toggle
+- Direct links to each run's HTML report
+
+**How History Works:**
+
+The `runner/main.py` script automatically:
+1. Saves each run to `results/history/<timestamp>/`
+2. Updates `results/history/index.json` with metadata
+
+To enable GitHub Pages:
+1. Go to repo Settings → Pages
+2. Set source to "Deploy from a branch" → `main` / `/ (root)`
+3. Visit `https://radon-project.github.io/benchmark/`
+
+**Manual History Rebuild:**
+
+If history entries are missing from `index.json`:
+
+```bash
+python -c "
+import json
+from pathlib import Path
+
+history = Path('results/history')
+entries = []
+for folder in sorted(history.iterdir()):
+    if not folder.is_dir(): continue
+    rf = folder / 'results.json'
+    if rf.exists():
+        data = json.loads(rf.read_text())
+        entries.append({
+            'id': folder.name,
+            'label': f\"{data['profile'].capitalize()} benchmark run\",
+            'radon_version': data['host'].get('radon_version', '-'),
+            'python_version': '.'.join(data['host'].get('python_version', '').split('.')[:2]),
+            'go_version': data['host'].get('go_version') or '-',
+            'scenarios': len(set(c['scenario_id'] for c in data.get('cases', [])))
+        })
+(history / 'index.json').write_text(json.dumps({'entries': entries}, indent=2))
+print(f'Indexed {len(entries)} entries')
+"
+```
+
 ---
 
 ## Adding New Scenarios
@@ -424,6 +476,7 @@ python runner/main.py --profile smoke --scenarios my_scenario
 
 ```
 benchmarks/
+├── index.html             # GitHub Pages landing page
 ├── runner/                 # Benchmark harness
 │   ├── main.py            # CLI entry point
 │   ├── orchestrator.py    # Runs benchmarks across runtimes
@@ -447,6 +500,7 @@ benchmarks/
 ├── results/               # Benchmark output
 │   ├── latest/            # Most recent run
 │   └── history/           # Historical runs
+│       └── index.json     # History registry for GitHub Pages
 └── Makefile               # Convenience targets
 ```
 
