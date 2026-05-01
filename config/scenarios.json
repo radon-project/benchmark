@@ -1,0 +1,46 @@
+{
+  "scenarios": [
+    {
+      "id": "simple_sum",
+      "family": "algorithm",
+      "description": "Sum 1 to 1000",
+      "expected_output": "500500",
+      "comparable": true,
+      "tags": ["loop", "arithmetic"]
+    },
+    {
+      "id": "fib_20",
+      "family": "algorithm",
+      "description": "Recursive Fibonacci(20)",
+      "expected_output": "6765",
+      "comparable": true,
+      "tags": ["cpu_bound", "recursion"]
+    },
+    {
+      "id": "prime_sieve_10000",
+      "family": "algorithm",
+      "description": "Prime sieve up to 10000",
+      "expected_output_contains": "1229",
+      "comparable": true,
+      "tags": ["cpu_bound", "loop"]
+    },
+    {
+      "id": "string_concat_1000",
+      "family": "string",
+      "description": "String concatenation 1000 times",
+      "expected_output": "1000",
+      "comparable": true,
+      "tags": ["string", "memory"]
+    },
+    {
+      "id": "array_sum_10000",
+      "family": "array",
+      "description": "Sum array of 10000 integers",
+      "expected_output": "49995000",
+      "comparable": true,
+      "tags": ["array", "loop"]
+    }
+  ],
+  "runtimes": ["radon", "python", "go"],
+  "baseline_runtime": "python"
+}

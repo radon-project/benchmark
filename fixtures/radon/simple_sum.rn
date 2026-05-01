@@ -1,0 +1,8 @@
+# Simple arithmetic benchmark - Radon
+# Expected output: 500500
+
+var total = 0
+for i = 1 to 1001 {
+    total = total + i
+}
+print(total)

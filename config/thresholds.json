@@ -1,0 +1,11 @@
+{
+  "improved_threshold": -10.0,
+  "stable_threshold": 5.0,
+  "warning_threshold": 15.0,
+  "_description": {
+    "improved_threshold": "Change percent <= this is marked as IMPROVED (default: -10%, i.e., 10% faster)",
+    "stable_threshold": "Change percent <= this is marked as STABLE (default: +5%)",
+    "warning_threshold": "Change percent <= this is marked as WARNING (default: +15%)",
+    "above_warning": "Change percent > warning_threshold is marked as REGRESSION"
+  }
+}

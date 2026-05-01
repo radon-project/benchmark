@@ -1,0 +1,475 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "20260502_001335",
+  "started_at": "2026-05-02T00:13:35.205522",
+  "finished_at": "2026-05-02T00:16:27.379696",
+  "host": {
+    "os": "Windows 11",
+    "os_version": "10.0.26200",
+    "architecture": "AMD64",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "python_version": "3.13.12",
+    "python_implementation": "CPython",
+    "python_executable": "E:\\Projects\\radon-lang\\radon\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "hostname": "LEGEND",
+    "memory_total_gb": 15.7,
+    "cpu_name": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "cpu_physical_cores": 8,
+    "cpu_logical_cores": 12,
+    "cpu_freq_max_mhz": 2100,
+    "cpu_l2_cache_kb": 7168,
+    "cpu_l3_cache_kb": 12288,
+    "memory_speed_mhz": 7400,
+    "memory_type": "DDR5",
+    "radon_version": "0.0.1",
+    "go_version": "1.25.3",
+    "git_commit": "280cd32"
+  },
+  "profile": "standard",
+  "cases": [
+    {
+      "scenario_id": "simple_sum",
+      "runtime": "radon",
+      "success": true,
+      "samples": [
+        856.3588,
+        1011.5857,
+        1231.951,
+        926.2348,
+        1021.3631,
+        880.0551,
+        900.2308,
+        628.8626,
+        673.4054,
+        878.301
+      ],
+      "mean_ms": 900.835,
+      "median_ms": 890.143,
+      "stddev_ms": 171.816,
+      "min_ms": 628.863,
+      "max_ms": 1231.951,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "simple_sum",
+      "runtime": "python",
+      "success": true,
+      "samples": [
+        39.3276,
+        36.341,
+        40.0635,
+        43.5091,
+        38.4202,
+        44.221,
+        41.2426,
+        93.614,
+        70.5019,
+        83.1952
+      ],
+      "mean_ms": 53.044,
+      "median_ms": 42.376,
+      "stddev_ms": 21.127,
+      "min_ms": 36.341,
+      "max_ms": 93.614,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "simple_sum",
+      "runtime": "go",
+      "success": true,
+      "samples": [
+        18.9555,
+        27.4225,
+        15.2369,
+        18.834,
+        15.7597,
+        14.7025,
+        24.7653,
+        46.9089,
+        23.9242,
+        24.2617
+      ],
+      "mean_ms": 23.077,
+      "median_ms": 21.44,
+      "stddev_ms": 9.498,
+      "min_ms": 14.703,
+      "max_ms": 46.909,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "fib_20",
+      "runtime": "radon",
+      "success": true,
+      "samples": [
+        3799.7435,
+        3420.8835,
+        3442.7332,
+        2912.0348,
+        5905.1178,
+        7487.2123,
+        5956.5941,
+        6297.1229,
+        4465.7278,
+        3662.0233
+      ],
+      "mean_ms": 4734.919,
+      "median_ms": 4132.736,
+      "stddev_ms": 1552.593,
+      "min_ms": 2912.035,
+      "max_ms": 7487.212,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "fib_20",
+      "runtime": "python",
+      "success": true,
+      "samples": [
+        87.8778,
+        67.3094,
+        80.7125,
+        74.3015,
+        79.7076,
+        119.2193,
+        154.2983,
+        107.6978,
+        69.7618,
+        75.1366
+      ],
+      "mean_ms": 91.602,
+      "median_ms": 80.21,
+      "stddev_ms": 27.617,
+      "min_ms": 67.309,
+      "max_ms": 154.298,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "fib_20",
+      "runtime": "go",
+      "success": true,
+      "samples": [
+        28.4723,
+        23.4789,
+        24.7315,
+        60.5489,
+        29.9142,
+        29.8927,
+        34.1168,
+        27.297,
+        36.7955,
+        20.464
+      ],
+      "mean_ms": 31.571,
+      "median_ms": 29.183,
+      "stddev_ms": 11.267,
+      "min_ms": 20.464,
+      "max_ms": 60.549,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "prime_sieve_10000",
+      "runtime": "radon",
+      "success": true,
+      "samples": [
+        5151.3804,
+        7311.0756,
+        8019.1813,
+        6603.6925,
+        5375.4239,
+        4089.854,
+        4407.3826,
+        5547.2464,
+        4215.5184,
+        4935.7558
+      ],
+      "mean_ms": 5565.651,
+      "median_ms": 5263.402,
+      "stddev_ms": 1337.127,
+      "min_ms": 4089.854,
+      "max_ms": 8019.181,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "prime_sieve_10000",
+      "runtime": "python",
+      "success": true,
+      "samples": [
+        42.3033,
+        43.2205,
+        46.7022,
+        43.6924,
+        47.8504,
+        42.3391,
+        56.0072,
+        78.0819,
+        91.239,
+        71.2991
+      ],
+      "mean_ms": 56.274,
+      "median_ms": 47.276,
+      "stddev_ms": 17.653,
+      "min_ms": 42.303,
+      "max_ms": 91.239,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "prime_sieve_10000",
+      "runtime": "go",
+      "success": true,
+      "samples": [
+        17.791,
+        39.9198,
+        29.53,
+        18.8496,
+        44.6368,
+        19.2876,
+        23.3334,
+        24.9692,
+        27.7754,
+        27.7655
+      ],
+      "mean_ms": 27.386,
+      "median_ms": 26.367,
+      "stddev_ms": 8.897,
+      "min_ms": 17.791,
+      "max_ms": 44.637,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "string_concat_1000",
+      "runtime": "radon",
+      "success": true,
+      "samples": [
+        921.2168,
+        977.7447,
+        723.9192,
+        812.6183,
+        773.2594,
+        789.4191,
+        799.9593,
+        960.0689,
+        809.7752,
+        1067.5231
+      ],
+      "mean_ms": 863.55,
+      "median_ms": 811.197,
+      "stddev_ms": 110.535,
+      "min_ms": 723.919,
+      "max_ms": 1067.523,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "string_concat_1000",
+      "runtime": "python",
+      "success": true,
+      "samples": [
+        58.3265,
+        67.1612,
+        69.2282,
+        67.3678,
+        52.6487,
+        72.8801,
+        46.4308,
+        42.4531,
+        42.7737,
+        46.1846
+      ],
+      "mean_ms": 56.545,
+      "median_ms": 55.488,
+      "stddev_ms": 11.897,
+      "min_ms": 42.453,
+      "max_ms": 72.88,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "string_concat_1000",
+      "runtime": "go",
+      "success": true,
+      "samples": [
+        37.1251,
+        30.1792,
+        24.392,
+        20.3427,
+        16.4883,
+        20.6823,
+        15.9248,
+        12.306,
+        14.9896,
+        22.2443
+      ],
+      "mean_ms": 21.467,
+      "median_ms": 20.513,
+      "stddev_ms": 7.554,
+      "min_ms": 12.306,
+      "max_ms": 37.125,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "array_sum_10000",
+      "runtime": "radon",
+      "success": true,
+      "samples": [
+        2047.6918,
+        1943.3862,
+        2223.7945,
+        2129.8737,
+        2593.3979,
+        1634.9226,
+        2046.6479,
+        1735.4911,
+        1366.2852,
+        1377.7223
+      ],
+      "mean_ms": 1909.921,
+      "median_ms": 1995.017,
+      "stddev_ms": 385.524,
+      "min_ms": 1366.285,
+      "max_ms": 2593.398,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "array_sum_10000",
+      "runtime": "python",
+      "success": true,
+      "samples": [
+        41.3981,
+        39.7586,
+        47.9845,
+        38.1834,
+        39.9342,
+        40.5324,
+        46.1191,
+        45.5996,
+        48.5464,
+        50.1641
+      ],
+      "mean_ms": 43.822,
+      "median_ms": 43.499,
+      "stddev_ms": 4.326,
+      "min_ms": 38.183,
+      "max_ms": 50.164,
+      "output_valid": true,
+      "error": null
+    },
+    {
+      "scenario_id": "array_sum_10000",
+      "runtime": "go",
+      "success": true,
+      "samples": [
+        14.4841,
+        14.7092,
+        14.7915,
+        20.5528,
+        20.0586,
+        17.6056,
+        17.032,
+        22.4409,
+        24.1531,
+        20.0522
+      ],
+      "mean_ms": 18.588,
+      "median_ms": 18.829,
+      "stddev_ms": 3.394,
+      "min_ms": 14.484,
+      "max_ms": 24.153,
+      "output_valid": true,
+      "error": null
+    }
+  ],
+  "comparisons": [
+    {
+      "scenario_id": "simple_sum",
+      "baseline": "python",
+      "target": "radon",
+      "ratio": 16.98,
+      "caveats": []
+    },
+    {
+      "scenario_id": "simple_sum",
+      "baseline": "python",
+      "target": "go",
+      "ratio": 0.44,
+      "caveats": [
+        "interpreted_vs_compiled"
+      ]
+    },
+    {
+      "scenario_id": "fib_20",
+      "baseline": "python",
+      "target": "radon",
+      "ratio": 51.69,
+      "caveats": []
+    },
+    {
+      "scenario_id": "fib_20",
+      "baseline": "python",
+      "target": "go",
+      "ratio": 0.34,
+      "caveats": [
+        "interpreted_vs_compiled"
+      ]
+    },
+    {
+      "scenario_id": "prime_sieve_10000",
+      "baseline": "python",
+      "target": "radon",
+      "ratio": 98.9,
+      "caveats": []
+    },
+    {
+      "scenario_id": "prime_sieve_10000",
+      "baseline": "python",
+      "target": "go",
+      "ratio": 0.49,
+      "caveats": [
+        "interpreted_vs_compiled"
+      ]
+    },
+    {
+      "scenario_id": "string_concat_1000",
+      "baseline": "python",
+      "target": "radon",
+      "ratio": 15.27,
+      "caveats": []
+    },
+    {
+      "scenario_id": "string_concat_1000",
+      "baseline": "python",
+      "target": "go",
+      "ratio": 0.38,
+      "caveats": [
+        "interpreted_vs_compiled"
+      ]
+    },
+    {
+      "scenario_id": "array_sum_10000",
+      "baseline": "python",
+      "target": "radon",
+      "ratio": 43.58,
+      "caveats": []
+    },
+    {
+      "scenario_id": "array_sum_10000",
+      "baseline": "python",
+      "target": "go",
+      "ratio": 0.42,
+      "caveats": [
+        "interpreted_vs_compiled"
+      ]
+    }
+  ]
+}

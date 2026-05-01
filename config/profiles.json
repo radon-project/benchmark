@@ -1,0 +1,23 @@
+{
+  "smoke": {
+    "description": "Quick sanity check",
+    "warmups": 1,
+    "repeats": 3,
+    "timeout_ms": 300000,
+    "outlier_policy": "none"
+  },
+  "standard": {
+    "description": "Default developer run",
+    "warmups": 2,
+    "repeats": 10,
+    "timeout_ms": 300000,
+    "outlier_policy": "iqr"
+  },
+  "deep": {
+    "description": "Release-quality with more samples",
+    "warmups": 5,
+    "repeats": 30,
+    "timeout_ms": 600000,
+    "outlier_policy": "iqr"
+  }
+}

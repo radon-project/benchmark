@@ -1,0 +1,9 @@
+# String concatenation benchmark - Radon
+# Build a string by appending 'x' 1000 times
+# Expected output length: 1000
+
+var result = ""
+for i = 0 to 1000 {
+    result = result + "x"
+}
+print(len(result))

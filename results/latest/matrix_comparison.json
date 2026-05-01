@@ -1,0 +1,105 @@
+{
+  "version_comparisons": [
+    {
+      "runtime": "go",
+      "baseline_version": "1.25.3",
+      "current_version": "1.25.3",
+      "baseline_name": "radon-v0.0.1-test",
+      "scenarios": [
+        {
+          "scenario_id": "simple_sum",
+          "runtime": "go",
+          "baseline_mean_ms": 18.748,
+          "current_mean_ms": 11.822,
+          "change_percent": -36.94,
+          "status": "improved",
+          "is_significant": true
+        }
+      ],
+      "overall_change_percent": -36.94,
+      "regressions_count": 0,
+      "improvements_count": 1,
+      "warnings_count": 0,
+      "stable_count": 0
+    },
+    {
+      "runtime": "radon",
+      "baseline_version": "0.0.1",
+      "current_version": "0.0.1",
+      "baseline_name": "radon-v0.0.1-test",
+      "scenarios": [
+        {
+          "scenario_id": "simple_sum",
+          "runtime": "radon",
+          "baseline_mean_ms": 508.518,
+          "current_mean_ms": 517.464,
+          "change_percent": 1.76,
+          "status": "stable",
+          "is_significant": false
+        }
+      ],
+      "overall_change_percent": 1.76,
+      "regressions_count": 0,
+      "improvements_count": 0,
+      "warnings_count": 0,
+      "stable_count": 1
+    },
+    {
+      "runtime": "python",
+      "baseline_version": "3.13.12",
+      "current_version": "3.13.12",
+      "baseline_name": "radon-v0.0.1-test",
+      "scenarios": [
+        {
+          "scenario_id": "simple_sum",
+          "runtime": "python",
+          "baseline_mean_ms": 105.327,
+          "current_mean_ms": 196.119,
+          "change_percent": 86.2,
+          "status": "regression",
+          "is_significant": true
+        }
+      ],
+      "overall_change_percent": 86.2,
+      "regressions_count": 1,
+      "improvements_count": 0,
+      "warnings_count": 0,
+      "stable_count": 0
+    }
+  ],
+  "language_comparison": {
+    "reference_runtime": "python",
+    "scenarios": {
+      "simple_sum": {
+        "radon": 517.464,
+        "python": 196.119,
+        "go": 11.822
+      }
+    },
+    "ratios": {
+      "simple_sum": {
+        "radon": 2.6385204901105963,
+        "go": 0.060279728124251086
+      }
+    },
+    "average_ratios": {
+      "radon": 2.64,
+      "go": 0.06
+    }
+  },
+  "gap_trends": {
+    "radon": {
+      "target_runtime": "radon",
+      "reference_runtime": "python",
+      "versions": [
+        "0.0.1",
+        "0.0.1"
+      ],
+      "ratios": [
+        4.83,
+        2.64
+      ],
+      "improvement_percent": 45.3
+    }
+  }
+}

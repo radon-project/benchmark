@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+
+# Benchmark Results
+# Keep latest results and selected history snapshots for tracking improvements
+# To save a history entry: git add -f results/history/<timestamp>/
+results/history/*/
+!results/history/.gitkeep
+
+# Baselines (keep for version comparison)
+# baselines/*.json  # Uncomment to ignore baselines
+!baselines/.gitkeep
+!baselines/README.md
+
+# Trends (keep for tracking progress)
+# trends/*.json  # Uncomment to ignore trends
+!trends/.gitkeep
+!trends/README.md
+
+# Compiled Go binaries (not source files)
+fixtures/go/*.exe
+
+# Linux/Mac binaries (no extension) - list explicitly
+fixtures/go/fib_20
+fixtures/go/fib_25
+fixtures/go/fib_30
+fixtures/go/simple_sum
+fixtures/go/array_sum_10000
+fixtures/go/prime_sieve_10000
+fixtures/go/string_concat_1000
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
